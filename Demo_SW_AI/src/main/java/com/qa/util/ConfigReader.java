@@ -18,7 +18,7 @@ public class ConfigReader {
 	}
 
 	public static boolean isHealingEnabled() {
-		return Boolean.parseBoolean(properties.getProperty("healing.enabled", "false"));
+		return Boolean.parseBoolean(properties.getProperty("healing.enabled"));
 	}
 
 	public static String getOpenAIKey() {
@@ -26,10 +26,10 @@ public class ConfigReader {
 	}
 
 	public static String getBaseUrl() {
-		return properties.getProperty("base.url", "https://www.training.shopweb.in/login");
+		return properties.getProperty("base.url");
 	}
 
 	public static int getWaitTimeoutSeconds() {
-		return Integer.parseInt(properties.getProperty("wait.timeout.seconds", "10"));
+		return Integer.parseInt(properties.getProperty("wait.timeout.seconds"));
 	}
 }
