@@ -15,7 +15,7 @@ public class ShopWebHomePage {
 	public final String url = ConfigReader.getBaseUrl();
 	private final By userName = By.xpath("//input[@id='cand_email1']");
 	private final By password = By.xpath("//input[@id='pass']");
-	private final By signInButton = By.xpath("//div[@id='error-title']");
+	private final By signInButton = By.xpath("//input[@type='submit' and @value='Sign In']");
 
 	public ShopWebHomePage() {
 		this(DriverManager.getDriver());
@@ -38,10 +38,11 @@ public class ShopWebHomePage {
 		baseDriver.get(url);
 	}
 
-	public void doLogin(String un, String pwd) {
+	public void doLogin(String un, String pwd) throws InterruptedException {
 		System.out.println("Attempting login with: " + un);
 		shDriver.findElement(userName).sendKeys(un);
 		shDriver.findElement(password).sendKeys(pwd);
 		shDriver.findElement(signInButton).click();
+		Thread.sleep(5000);
 	}
 }

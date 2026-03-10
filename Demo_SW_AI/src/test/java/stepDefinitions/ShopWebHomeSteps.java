@@ -33,7 +33,7 @@ public class ShopWebHomeSteps {
     }
 
     @Given("User is on login Page")
-    public void user_is_on_login_page(DataTable dataTable) {
+    public void user_is_on_login_page(DataTable dataTable) throws InterruptedException {
         homepage.open();
         List<Map<String, String>> credList = dataTable.asMaps(String.class, String.class);
         String userName = credList.get(0).get("username");

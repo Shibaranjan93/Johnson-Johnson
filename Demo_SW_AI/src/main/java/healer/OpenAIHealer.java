@@ -31,7 +31,7 @@ public class OpenAIHealer {
 			String dom = pageSource.substring(0, Math.min(pageSource.length(), 12000));
 
 			JSONObject body = new JSONObject();
-			body.put("model", "meta-llama/llama-3.3-70b-instruct:free");
+			body.put("model", "openai/gpt-4o-mini");
 			body.put("temperature", 0);
 
 			JSONArray messages = new JSONArray();
@@ -43,8 +43,8 @@ public class OpenAIHealer {
 			Request request = new Request.Builder().url(OPENROUTER_URL).addHeader("Authorization", "Bearer " + apiKey)
 					.addHeader("Content-Type", "application/json")
 					// Optional but recommended by OpenRouter:
-					// .addHeader("HTTP-Referer", "https://your-app.example")
-					// .addHeader("X-Title", "Self-Healing Selenium")
+					 .addHeader("HTTP-Referer", "http://localhost:8080")
+					 .addHeader("X-Title", "Self-Healing Selenium")
 					.post(RequestBody.create(body.toString(), MediaType.parse("application/json"))).build();
 
 			try (Response response = client.newCall(request).execute()) {
@@ -55,7 +55,6 @@ public class OpenAIHealer {
 				JSONObject root = new JSONObject(responseBody);
 				String raw = root.getJSONArray("choices").getJSONObject(0).getJSONObject("message")
 						.getString("content");
-
 				String xpath = XPathUtils.sanitizeXPath(raw);
 				System.out.println("🤖 Healed XPath: " + xpath);
 				return By.xpath(xpath);
